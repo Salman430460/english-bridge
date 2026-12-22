@@ -1,0 +1,657 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="English Bridge - Learn English through practical lessons, grammar and conversation.">
+<title>English Bridge | Learn English</title>
+
+<style>
+:root {
+  --navy: #10243a;
+  --blue: #193c57;
+  --teal: #20b6a2;
+  --light: #f4f8fb;
+  --text: #25384b;
+  --muted: #718096;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, "Segoe UI", sans-serif;
+  background: #fff;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+header {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 7%;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.logo span {
+  color: var(--teal);
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+nav a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--teal);
+}
+
+.lang, .menu {
+  border: 1px solid #dce6ed;
+  background: white;
+  border-radius: 9px;
+  padding: 9px 13px;
+  cursor: pointer;
+  color: var(--navy);
+}
+
+.menu {
+  display: none;
+}
+
+.hero {
+  background: linear-gradient(120deg, #10243a, #1b4961);
+  color: white;
+  padding: 85px 8%;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 45px;
+  align-items: center;
+  min-height: 480px;
+}
+
+.eyebrow {
+  color: #65dfcd;
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(36px, 5vw, 59px);
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+
+.hero p {
+  font-size: 17px;
+  color: #d4e2ed;
+  max-width: 520px;
+}
+
+.buttons {
+  display: flex;
+  gap: 13px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 23px;
+  border-radius: 9px;
+  font-weight: bold;
+  font-size: 14px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--teal);
+  color: white;
+}
+
+.secondary {
+  border-color: #8ba8ba;
+  color: white;
+}
+
+.hero-card {
+  background: white;
+  color: var(--navy);
+  padding: 28px;
+  border-radius: 19px;
+  box-shadow: 0 20px 50px #0003;
+}
+
+.hero-card h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.hero-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.progress {
+  background: #e9f1f4;
+  height: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 18px 0;
+}
+
+.progress span {
+  display: block;
+  width: 65%;
+  height: 100%;
+  background: var(--teal);
+}
+
+.lesson {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf1f5;
+  font-size: 14px;
+}
+
+.lesson:last-child {
+  border: 0;
+}
+
+.section {
+  padding: 75px 8%;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.section-head h2 {
+  font-size: 32px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.section-head p {
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.course {
+  border: 1px solid #e8eef2;
+  border-radius: 14px;
+  padding: 23px;
+  background: white;
+  transition: .2s;
+}
+
+.course:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #10243a12;
+}
+
+.course-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #e5f7f4;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  margin-bottom: 17px;
+}
+
+.course h3 {
+  color: var(--navy);
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.course p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+
+.course a {
+  font-size: 13px;
+  color: #159b89;
+  font-weight: bold;
+}
+
+.about {
+  background: var(--light);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.about h2 {
+  font-size: 32px;
+  color: var(--navy);
+  margin-bottom: 15px;
+}
+
+.about p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.features {
+  display: grid;
+  gap: 13px;
+}
+
+.feature {
+  background: white;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #e7edf2;
+}
+
+.feature strong {
+  color: var(--navy);
+}
+
+.cta {
+  text-align: center;
+  background: var(--navy);
+  color: white;
+  padding: 65px 8%;
+}
+
+.cta h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.cta p {
+  color: #c6d8e4;
+  margin-bottom: 25px;
+}
+
+footer {
+  background: #0b1929;
+  color: #a9bdcc;
+  padding: 30px 8%;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+footer strong {
+  color: white;
+}
+
+[dir="rtl"] {
+  font-family: Tahoma, "Segoe UI", sans-serif;
+}
+
+[dir="rtl"] nav {
+  direction: rtl;
+}
+
+[dir="rtl"] .hero,
+[dir="rtl"] .about {
+  direction: rtl;
+}
+
+@media(max-width:850px) {
+  nav {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 20px 7%;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: 0 10px 20px #0001;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 60px 7%;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:480px) {
+  header {
+    padding: 12px 5%;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .hero {
+    padding: 50px 6%;
+  }
+
+  .section {
+    padding: 55px 6%;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head h2 {
+    font-size: 26px;
+  }
+
+  .hero-card {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#home" class="logo">
+    English <span>Bridge</span>
+  </a>
+
+  <nav id="nav">
+    <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
+    <a href="#courses" data-en="Courses" data-ar="الدورات">Courses</a>
+    <a href="#about" data-en="About" data-ar="عن المنصة">About</a>
+    <a href="#contact" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+  </nav>
+
+  <div style="display:flex;gap:10px">
+    <button class="lang" id="language">العربية</button>
+    <button class="menu" id="menu">☰</button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow"
+      data-en="YOUR ENGLISH JOURNEY STARTS HERE"
+      data-ar="رحلتك نحو إتقان الإنجليزية تبدأ هنا">
+      YOUR ENGLISH JOURNEY STARTS HERE
+    </div>
+
+    <h1
+      data-en="Build Your English. Build Your Future."
+      data-ar="طوّر لغتك الإنجليزية وابنِ مستقبلك.">
+      Build Your English. Build Your Future.
+    </h1>
+
+    <p
+      data-en="Learn English step by step with practical lessons, everyday conversations and professional skills."
+      data-ar="تعلم الإنجليزية خطوة بخطوة من خلال دروس عملية ومحادثات يومية ومهارات مهنية.">
+      Learn English step by step with practical lessons, everyday conversations and professional skills.
+    </p>
+
+    <div class="buttons">
+      <a class="btn primary" href="#courses"
+        data-en="Start Learning →"
+        data-ar="ابدأ التعلم ←">
+        Start Learning →
+      </a>
+
+      <a class="btn secondary" href="#about"
+        data-en="Discover More"
+        data-ar="اكتشف المزيد">
+        Discover More
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <h3 data-en="Your Learning Path"
+        data-ar="مسار التعلم الخاص بك">
+      Your Learning Path
+    </h3>
+
+    <p data-en="Your journey to better English starts with one lesson."
+       data-ar="رحلتك نحو إنجليزية أفضل تبدأ بدرس واحد.">
+      Your journey to better English starts with one lesson.
+    </p>
+
+    <div class="progress"><span></span></div>
+
+    <div class="lesson">
+      <span data-en="Grammar Basics" data-ar="أساسيات القواعد">Grammar Basics</span>
+      <b>01</b>
+    </div>
+
+    <div class="lesson">
+      <span data-en="Daily Conversation" data-ar="المحادثة اليومية">Daily Conversation</span>
+      <b>02</b>
+    </div>
+
+    <div class="lesson">
+      <span data-en="Vocabulary Building" data-ar="تطوير المفردات">Vocabulary Building</span>
+      <b>03</b>
+    </div>
+
+    <div class="lesson">
+      <span data-en="Professional English" data-ar="الإنجليزية المهنية">Professional English</span>
+      <b>04</b>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="courses">
+  <div class="section-head">
+    <h2 data-en="Explore Our Courses"
+        data-ar="اكتشف دوراتنا">
+      Explore Our Courses
+    </h2>
+
+    <p data-en="Everything you need to improve your English skills."
+       data-ar="كل ما تحتاجه لتطوير مهاراتك في اللغة الإنجليزية.">
+      Everything you need to improve your English skills.
+    </p>
+  </div>
+
+  <div class="grid">
+
+    <article class="course">
+      <div class="course-icon">📘</div>
+      <h3 data-en="English Grammar" data-ar="قواعد اللغة الإنجليزية">English Grammar</h3>
+      <p data-en="Understand grammar rules through simple explanations and examples."
+         data-ar="افهم قواعد اللغة من خلال شروحات وأمثلة مبسطة.">
+        Understand grammar rules through simple explanations and examples.
+      </p>
+      <a href="#contact" data-en="Explore Lessons →" data-ar="استكشف الدروس ←">Explore Lessons →</a>
+    </article>
+
+    <article class="course">
+      <div class="course-icon">💬</div>
+      <h3 data-en="Speaking & Conversation" data-ar="التحدث والمحادثة">Speaking & Conversation</h3>
+      <p data-en="Practice everyday English and communicate with confidence."
+         data-ar="تدرب على الإنجليزية اليومية وتواصل بثقة.">
+        Practice everyday English and communicate with confidence.
+      </p>
+      <a href="#contact" data-en="Explore Lessons →" data-ar="استكشف الدروس ←">Explore Lessons →</a>
+    </article>
+
+    <article class="course">
+      <div class="course-icon">💼</div>
+      <h3 data-en="Job Interviews" data-ar="مقابلات العمل">Job Interviews</h3>
+      <p data-en="Prepare for interviews and improve your professional English."
+         data-ar="استعد لمقابلات العمل وطوّر لغتك المهنية.">
+        Prepare for interviews and improve your professional English.
+      </p>
+      <a href="#contact" data-en="Explore Lessons →" data-ar="استكشف الدروس ←">Explore Lessons →</a>
+    </article>
+
+    <article class="course">
+      <div class="course-icon">📚</div>
+      <h3 data-en="Vocabulary" data-ar="المفردات والتعابير">Vocabulary</h3>
+      <p data-en="Learn useful words, expressions and phrases."
+         data-ar="تعلم كلمات وتعبيرات وعبارات مفيدة.">
+        Learn useful words, expressions and phrases.
+      </p>
+      <a href="#contact" data-en="Explore Lessons →" data-ar="استكشف الدروس ←">Explore Lessons →</a>
+    </article>
+
+  </div>
+</section>
+
+<section class="section about" id="about">
+
+  <div>
+    <div class="eyebrow" style="color:#159b89"
+      data-en="WHY ENGLISH BRIDGE?"
+      data-ar="لماذا English Bridge؟">
+      WHY ENGLISH BRIDGE?
+    </div>
+
+    <h2 data-en="Learn English the practical way."
+        data-ar="تعلم الإنجليزية بطريقة عملية.">
+      Learn English the practical way.
+    </h2>
+
+    <p data-en="Our goal is to make English learning easier, clearer and more useful in your daily and professional life."
+       data-ar="هدفنا جعل تعلم الإنجليزية أسهل وأوضح وأكثر فائدة في حياتك اليومية والمهنية.">
+      Our goal is to make English learning easier, clearer and more useful in your daily and professional life.
+    </p>
+
+    <a class="btn primary" href="#courses"
+      data-en="Explore Courses"
+      data-ar="استكشف الدورات">
+      Explore Courses
+    </a>
+  </div>
+
+  <div class="features">
+    <div class="feature">✓ <strong data-en="Simple Explanations" data-ar="شروحات مبسطة">Simple Explanations</strong></div>
+    <div class="feature">✓ <strong data-en="Arabic & English Learning" data-ar="التعلم بالعربية والإنجليزية">Arabic & English Learning</strong></div>
+    <div class="feature">✓ <strong data-en="Practical Examples" data-ar="أمثلة تطبيقية">Practical Examples</strong></div>
+    <div class="feature">✓ <strong data-en="Beginner to Intermediate" data-ar="من المبتدئ إلى المتوسط">Beginner to Intermediate</strong></div>
+  </div>
+
+</section>
+
+<section class="cta" id="contact">
+  <h2 data-en="Your First Step Starts Today."
+      data-ar="خطوتك الأولى تبدأ اليوم.">
+    Your First Step Starts Today.
+  </h2>
+
+  <p data-en="Start learning, practice regularly and move forward with confidence."
+     data-ar="ابدأ التعلم، وتمرن بانتظام، وتقدم بثقة.">
+    Start learning, practice regularly and move forward with confidence.
+  </p>
+
+  <a class="btn primary" href="#courses"
+    data-en="Start Your Journey"
+    data-ar="ابدأ رحلتك">
+    Start Your Journey
+  </a>
+</section>
+
+</main>
+
+<footer>
+  <strong>English Bridge</strong>
+  <span data-en="Learn. Practice. Improve."
+        data-ar="تعلم. تدرب. تطور.">
+    Learn. Practice. Improve.
+  </span>
+  <span>© 2026 English Bridge</span>
+</footer>
+
+<script>
+const languageButton = document.getElementById("language");
+const nav = document.getElementById("nav");
+
+let currentLanguage = "en";
+
+function changeLanguage() {
+  currentLanguage = currentLanguage === "en" ? "ar" : "en";
+
+  document.documentElement.lang = currentLanguage;
+
+  document.documentElement.dir =
+    currentLanguage === "ar" ? "rtl" : "ltr";
+
+  languageButton.textContent =
+    currentLanguage === "en" ? "العربية" : "English";
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+    element.textContent = element.dataset[currentLanguage];
+  });
+}
+
+languageButton.addEventListener("click", changeLanguage);
+
+document.getElementById("menu").addEventListener("click", () => {
+  nav.classList.toggle("open");
+});
+
+nav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("open");
+  });
+});
+</script>
+
+</body>
+</html>
